@@ -10,7 +10,6 @@ import { AgentsSidebar } from '@/components/arix/agents-sidebar'
 import { MainWorkspace } from '@/components/arix/main-workspace'
 import { SessionPanel } from '@/components/arix/session-panel'
 import { ExplorerPanel } from '@/components/arix/explorer-panel'
-import { ThemeStrip } from '@/components/arix/theme-strip'
 
 export default function ARIXWorkbench() {
   return (
@@ -63,9 +62,6 @@ export default function ARIXWorkbench() {
           </ResizablePanel>
         </ResizablePanelGroup>
       </div>
-
-      {/* Bottom Theme Strip */}
-      <ThemeStrip />
     </div>
   )
 }

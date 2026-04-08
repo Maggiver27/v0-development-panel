@@ -3,8 +3,23 @@
 import { 
   Plus, ChevronDown, ChevronRight, Edit3, Settings, Folder, FileText,
   Search, FileOutput, Edit, Play, Globe, TestTube, GitBranch, BookOpen,
-  Cpu, Sliders, Lock, Database, Plug, Activity, MoreHorizontal
+  Cpu, Sliders, Lock, Database, Plug, Activity, MoreHorizontal, Check, Palette
 } from 'lucide-react'
+
+const themeColors = [
+  { id: 'blue', color: 'bg-blue-500', active: true },
+  { id: 'blue-light', color: 'bg-blue-400', active: false },
+  { id: 'green', color: 'bg-green-400', active: false },
+  { id: 'yellow', color: 'bg-yellow-400', active: false },
+  { id: 'red', color: 'bg-red-400', active: false },
+  { id: 'purple', color: 'bg-purple-400', active: false },
+]
+
+const backgrounds = [
+  { id: 'dark-gradient', active: true, preview: 'bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900' },
+  { id: 'dots', active: false, preview: 'bg-slate-900' },
+  { id: 'texture', active: false, preview: 'bg-slate-800' },
+]
 import { ScrollArea } from '@/components/ui/scroll-area'
 
 interface SectionProps {
@@ -208,6 +223,56 @@ export function SessionPanel() {
           <div className="flex items-center gap-2 text-[10px]">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--arix-accent-green)]"></span>
             <span className="text-[var(--arix-text-secondary)]">Ready for your command</span>
+          </div>
+        </Section>
+
+        {/* Theme */}
+        <Section 
+          title="Theme"
+          action={<ChevronDown className="w-3 h-3 text-[var(--arix-text-tertiary)]" />}
+        >
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              {themeColors.map((theme) => (
+                <button
+                  key={theme.id}
+                  className={`w-5 h-5 rounded-full ${theme.color} flex items-center justify-center transition-transform hover:scale-110 ${
+                    theme.active ? 'ring-2 ring-white/30 ring-offset-1 ring-offset-[var(--arix-bg-panel)]' : ''
+                  }`}
+                >
+                  {theme.active && <Check className="w-2.5 h-2.5 text-white" />}
+                </button>
+              ))}
+            </div>
+            <p className="text-[9px] text-[var(--arix-text-tertiary)]">Accent color for UI elements</p>
+          </div>
+        </Section>
+
+        {/* Background */}
+        <Section 
+          title="Background"
+          action={<ChevronDown className="w-3 h-3 text-[var(--arix-text-tertiary)]" />}
+        >
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              {backgrounds.map((bg) => (
+                <button
+                  key={bg.id}
+                  className={`w-10 h-6 rounded ${bg.preview} border ${
+                    bg.active 
+                      ? 'border-[var(--arix-accent-blue)]' 
+                      : 'border-[var(--arix-border-subtle)] hover:border-[var(--arix-text-tertiary)]'
+                  } transition-colors overflow-hidden`}
+                >
+                  {bg.id === 'dots' && (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <div className="w-1 h-1 rounded-full bg-[var(--arix-text-tertiary)]"></div>
+                    </div>
+                  )}
+                </button>
+              ))}
+            </div>
+            <p className="text-[9px] text-[var(--arix-text-tertiary)]">All colors and backgrounds are fully customizable.</p>
           </div>
         </Section>
       </ScrollArea>
